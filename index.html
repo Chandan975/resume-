@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chandan Bagwan — Software Engineer</title>
+  <meta name="description" content="Resume of Chandan Bagwan, Software Engineer specializing in Python, Django, Flask, REST APIs, and AI automation." />
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --paper: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --subtle: #64748b;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --chip-bg: #f1f5f9;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14.5px;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toolbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-brand {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .toolbar-nav a:hover {
+      color: var(--accent);
+    }
+
+    .btn-print {
+      appearance: none;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-print:hover {
+      background: #1e40af;
+    }
+
+    .btn-print:active {
+      transform: translateY(1px);
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 24px auto 48px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 40px 44px;
+    }
+
+    /* Header */
+    .resume-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--text);
+      flex-wrap: wrap;
+    }
+
+    .name {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .role-title {
+      margin: 6px 0 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: right;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .contact-list a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-list a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 26px;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+    }
+
+    .summary {
+      margin: 0;
+      color: var(--text);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      row-gap: 8px;
+      column-gap: 16px;
+      font-size: 13.8px;
+    }
+
+    .skill-label {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .skill-items {
+      color: var(--muted);
+    }
+
+    /* Entries */
+    .entry {
+      margin-bottom: 18px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .entry-org {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .entry-date {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+
+    .entry-subhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 2px;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-style: italic;
+      flex-wrap: wrap;
+    }
+
+    .entry-desc {
+      margin: 3px 0 6px;
+      color: var(--muted);
+      font-style: italic;
+      font-size: 13.8px;
+    }
+
+    ul.bullets {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    ul.bullets li {
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+
+    .project-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .project-card {
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fcfdff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .project-meta {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 12.2px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .tag-role {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--subtle);
+      font-size: 12.5px;
+      margin: 0 0 36px;
+    }
+
+    @media (max-width: 680px) {
+      .page {
+        margin: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        box-shadow: none;
+        padding: 24px 18px;
+      }
+
+      .contact-list {
+        text-align: left;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+        row-gap: 2px;
+      }
+
+      .skill-items {
+        margin-bottom: 8px;
+      }
+
+      .name {
+        font-size: 26px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm 14mm;
+      }
+
+      body {
+        background: #fff;
+        font-size: 10pt;
+        line-height: 1.42;
+      }
+
+      .toolbar,
+      .footer-note {
+        display: none !important;
+      }
+
+      .page {
+        max-width: none;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      section {
+        margin-top: 14px;
+      }
+
+      .project-card {
+        background: #fff;
+        border: 1px solid #d1d5db;
+        padding: 8px 11px;
+      }
+
+      .project-grid {
+        gap: 9px;
+      }
+
+      a {
+        color: inherit !important;
+        text-decoration: none !important;
+      }
+
+      .entry-head,
+      .project-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-brand">Chandan Bagwan — Resume</div>
+      <nav class="toolbar-nav">
+        <a href="#summary">Summary</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <button class="btn-print" type="button" onclick="window.print()">Download / Print PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="resume-header">
+      <div>
+        <h1 class="name">Chandan Bagwan</h1>
+        <p class="role-title">Software Engineer · Python | Django | Flask | Backend &amp; AI Automation</p>
+      </div>
+      <div class="contact-list">
+        <span>Indore, India</span>
+        <span>Email: ch*****7@gmail.com</span>
+        <span>Phone: +91-97******12</span>
+        <a href="https://github.com/Chandan975" target="_blank" rel="noopener noreferrer">github.com/Chandan975</a>
+        <span style="font-size: 12px; color: var(--subtle);">Full contact details available on request</span>
+      </div>
+    </div>
+
+    <section id="summary">
+      <h2 class="section-title">Professional Summary</h2>
+      <p class="summary">
+        Software Engineer with 3–4 years of experience in building scalable web applications and backend systems using
+        <strong>Python</strong>, <strong>Django</strong>, and <strong>Flask</strong>. Strong in <strong>OOP</strong> and
+        relational databases (<strong>MySQL</strong>, <strong>SQLite</strong>). Familiar with Machine Learning, Deep
+        Learning, and Generative AI concepts, with hands-on exposure to <strong>LLMs</strong> through projects such as
+        AI-powered marketing automation tools.
+      </p>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-label">Programming Languages</div>
+        <div class="skill-items">Python, PHP, JavaScript</div>
+
+        <div class="skill-label">Frameworks</div>
+        <div class="skill-items">Django, Flask, Laravel</div>
+
+        <div class="skill-label">Databases</div>
+        <div class="skill-items">MySQL, SQLite</div>
+
+        <div class="skill-label">Technologies &amp; Tools</div>
+        <div class="skill-items">REST APIs, API Integrations, OAuth, Git, GitLab, Bitbucket, HTML5, CSS, Bootstrap, jQuery, AJAX, Jira, Linux</div>
+
+        <div class="skill-label">AI / Machine Learning</div>
+        <div class="skill-items">Machine Learning, Deep Learning, OpenCV, LLMs, Generative AI, OpenAI API</div>
+
+        <div class="skill-label">Libraries</div>
+        <div class="skill-items">Pandas, NumPy, Matplotlib, Scikit-learn, TensorFlow, BeautifulSoup, Selenium</div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-org">Purpletree Software Technologies</h3>
+          <span class="entry-date">Oct 2025 – Present</span>
+        </div>
+        <div class="entry-subhead">
+          <span>Software Engineer</span>
+          <span>Indore</span>
+        </div>
+        <ul class="bullets">
+          <li>Developing and maintaining scalable backend systems using Python and Django.</li>
+          <li>Building REST APIs and integrating third-party services for enterprise web applications.</li>
+          <li>Optimizing database queries and improving application performance.</li>
+          <li>Collaborating with cross-functional teams to deliver production-ready features.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-org">Sequifi India Technologies Pvt Ltd</h3>
+          <span class="entry-date">Apr 2025 – Sep 2025</span>
+        </div>
+        <div class="entry-subhead">
+          <span>Software Engineer</span>
+          <span>Indore</span>
+        </div>
+        <ul class="bullets">
+          <li>Led development and optimization of core features in existing Django-based platforms.</li>
+          <li>Implemented scalable backend solutions and improved API performance by 30%.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-org">Sequifi India Technologies Pvt Ltd</h3>
+          <span class="entry-date">Feb 2025 – Mar 2025</span>
+        </div>
+        <div class="entry-subhead">
+          <span>Python Developer</span>
+          <span>Indore</span>
+        </div>
+        <ul class="bullets">
+          <li>Developed and maintained scalable web applications using Django and Flask.</li>
+          <li>Collaborated with cross-functional teams to design and implement RESTful APIs, enhancing data integration.</li>
+          <li>Leveraged advanced features of Django ORM to optimize database queries and enhance application efficiency.</li>
+          <li>Utilized Git for version control, ensuring organized codebase management and facilitating collaboration within teams.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-org">Silvergrey Technologies</h3>
+          <span class="entry-date">Jan 2023 – Jan 2025</span>
+        </div>
+        <div class="entry-subhead">
+          <span>Python Developer</span>
+          <span>Indore</span>
+        </div>
+        <ul class="bullets">
+          <li>Developed and maintained scalable web applications using Django and Flask.</li>
+          <li>Collaborated with cross-functional teams to design and implement RESTful APIs, enhancing data integration.</li>
+          <li>Leveraged advanced features of Django ORM to optimize database queries and enhance application efficiency.</li>
+          <li>Utilized Git for version control, ensuring organized codebase management and facilitating collaboration within teams.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="entry-head">
+            <h3 class="entry-org">Marketing AI</h3>
+            <span class="tag tag-role">Python Developer</span>
+          </div>
+          <p class="entry-desc">AI-powered marketing automation tool for real estate businesses to generate and post content on social media platforms.</p>
+          <ul class="bullets">
+            <li>Integrated ChatGPT / OpenAI API to generate real estate marketing content dynamically based on property details.</li>
+            <li>Automated social media posting on LinkedIn, Twitter, Facebook, and Instagram.</li>
+            <li>Implemented OAuth-based login and authentication for multiple social media platforms.</li>
+            <li>Designed a dashboard for users to manage and schedule posts.</li>
+          </ul>
+          <div class="project-meta">
+            <span class="tag">Python</span>
+            <span class="tag">Django</span>
+            <span class="tag">OpenAI API</span>
+            <span class="tag">Selenium</span>
+            <span class="tag">Facebook Graph API</span>
+            <span class="tag">Twitter API</span>
+            <span class="tag">LinkedIn API</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="entry-head">
+            <h3 class="entry-org">Hisar Property AI</h3>
+            <span class="tag tag-role">Full Stack Developer</span>
+          </div>
+          <p class="entry-desc">AI-powered real estate platform to automate property marketing and content generation.</p>
+          <ul class="bullets">
+            <li>Integrated AI to automatically generate property descriptions, marketing posts, and promotional content based on property details.</li>
+            <li>Implemented automated social media posting for real estate listings across multiple platforms.</li>
+            <li>Built property listing management with image uploads, location details, and dynamic filtering.</li>
+            <li>Developed backend APIs for managing property data and user interactions.</li>
+          </ul>
+          <div class="project-meta">
+            <span class="tag">Python</span>
+            <span class="tag">Django</span>
+            <span class="tag">OpenAI API</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="entry-head">
+            <h3 class="entry-org">Sequifi</h3>
+            <span class="tag tag-role">Software Developer</span>
+          </div>
+          <p class="entry-desc">Payroll engine for onboarding, commissions, and payroll calculations, designed to process payroll within 60 seconds.</p>
+          <ul class="bullets">
+            <li>Developed and optimized payroll processing and custom onboarding workflows.</li>
+          </ul>
+          <div class="project-meta">
+            <span class="tag">Python</span>
+            <span class="tag">Django</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Bitbucket</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="entry-head">
+            <h3 class="entry-org">WebScrapITN</h3>
+            <span class="tag tag-role">Python Developer</span>
+          </div>
+          <p class="entry-desc">Web scraping tool to collect and analyze school and university data from online directories.</p>
+          <ul class="bullets">
+            <li>Scraped and structured data from educational directories such as NCES, GreatSchools, and College Navigator.</li>
+            <li>Implemented data cleaning and storage using Pandas and MySQL.</li>
+            <li>Automated data extraction with BeautifulSoup and Selenium.</li>
+          </ul>
+          <div class="project-meta">
+            <span class="tag">Python</span>
+            <span class="tag">BeautifulSoup</span>
+            <span class="tag">Selenium</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="entry-head">
+            <h3 class="entry-org">FalexSales</h3>
+            <span class="tag tag-role">Junior Developer</span>
+          </div>
+          <p class="entry-desc">Website providing course training, user sales courses, social media posting, and comprehensive admin access.</p>
+          <ul class="bullets">
+            <li>Enhanced user engagement by creating a seamless interface for course management and social media integration.</li>
+          </ul>
+          <div class="project-meta">
+            <span class="tag">Python</span>
+            <span class="tag">Django</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">GitLab</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="entry-head">
+            <h3 class="entry-org">Offdays</h3>
+            <span class="tag tag-role">Full Stack Developer</span>
+          </div>
+          <p class="entry-desc">Comprehensive platform for managing events and booking activities for kids.</p>
+          <ul class="bullets">
+            <li>Implemented dynamic booking systems and event scheduling functionalities.</li>
+          </ul>
+          <div class="project-meta">
+            <span class="tag">Python</span>
+            <span class="tag">Django</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="entry-head">
+            <h3 class="entry-org">ASMLawOffice</h3>
+            <span class="tag tag-role">Backend Developer</span>
+          </div>
+          <p class="entry-desc">Task management system for high court employees and client tracking.</p>
+          <ul class="bullets">
+            <li>Built task automation and client management modules for improved productivity.</li>
+          </ul>
+          <div class="project-meta">
+            <span class="tag">Python</span>
+            <span class="tag">Django</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Bootstrap</span>
+            <span class="tag">REST APIs</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="entry-head">
+            <h3 class="entry-org">MLM System</h3>
+            <span class="tag tag-role">Full Stack Developer</span>
+          </div>
+          <p class="entry-desc">Multi-level marketing (MLM) system with user registration, referrals, and commission management.</p>
+          <ul class="bullets">
+            <li>Implemented a binary tree structure for user placement with left and right positions.</li>
+            <li>Designed and developed a commission distribution system up to 3 levels with withdrawal and holding wallets.</li>
+            <li>Built an admin panel to track user upgrades, commissions, and eligibility reports.</li>
+            <li>Integrated automated payment receipts for purchases with GST details.</li>
+          </ul>
+          <div class="project-meta">
+            <span class="tag">PHP</span>
+            <span class="tag">Laravel</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Bootstrap</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="entry-head">
+            <h3 class="entry-org">Classic Admin</h3>
+            <span class="tag tag-role">Project Lead</span>
+          </div>
+          <p class="entry-desc">Web admin portal integrating APIs for product, quotation, and user/branch management.</p>
+          <ul class="bullets">
+            <li>Developed robust user and branch management features to enhance organizational efficiency.</li>
+          </ul>
+          <div class="project-meta">
+            <span class="tag">Python</span>
+            <span class="tag">Django</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">jQuery</span>
+            <span class="tag">AJAX</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">Linux Server</span>
+            <span class="tag">GitLab</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="training">
+      <h2 class="section-title">Training</h2>
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-org">DDU-GKY</h3>
+          <span class="entry-date">Oct 2022 – Nov 2023</span>
+        </div>
+        <div class="entry-subhead">
+          <span>Machine Learning Engineer Trainee</span>
+          <span>Bhopal</span>
+        </div>
+        <ul class="bullets">
+          <li>Completed an AI and Machine Learning course covering data analysis and core ML algorithms.</li>
+          <li><strong>House Price Prediction:</strong> Developed a model to predict house prices based on location, area, and market trends (Python, Pandas, NumPy, Scikit-learn, Matplotlib).</li>
+          <li><strong>Face Recognition:</strong> Built a system for detecting and recognizing faces using OpenCV and deep learning techniques (Python, OpenCV, TensorFlow).</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-org">Devi Ahilya Vishwavidyalaya University, Indore</h3>
+          <span class="entry-date">Sep 2019 – Mar 2022</span>
+        </div>
+        <div class="entry-subhead">
+          <span>Master of Science in Computer Science</span>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-org">Government Science College, Dewas</h3>
+        </div>
+        <div class="entry-subhead">
+          <span>Bachelor of Science in Computer Science</span>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-org">Model Higher Secondary School</h3>
+          <span class="entry-date">2016</span>
+        </div>
+        <div class="entry-subhead">
+          <span>Madhya Pradesh Board of Secondary Education, Sonkatch, Dewas</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <p class="footer-note">Built for GitHub Pages · Use &ldquo;Download / Print PDF&rdquo; to export a clean A4 copy.</p>
+</body>
+</html>
